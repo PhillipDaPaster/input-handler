@@ -89,10 +89,8 @@ void Input::HandleMessage(UINT msg, WPARAM wParam, LPARAM lParam) {
 
 void Input::NewFrame() {
     for (int i = 0; i < 256; i++) {
-        bool down = GetAsyncKeyState(i) & 0x8000;
-        KeyPressed[i] = down && !KeyState[i];
-        KeyReleased[i] = !down && KeyState[i];
-        KeyState[i] = down;
+        KeyPressed[i] = false;
+        KeyReleased[i] = false;
     }
 }
 
